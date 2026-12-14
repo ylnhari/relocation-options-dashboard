@@ -1,5 +1,7 @@
 # Wayfinder agent instructions
 
+**Agent work split:** Codex CLI and Antigravity do the building, split by task complexity; Claude plans and reviews; any subagent or session starts on Sonnet and moves to Opus only for a complex task.
+
 ## Product contract
 
 Wayfinder is an open-source, local-first relocation decision studio. A clean
