@@ -142,6 +142,6 @@ test("accepts an ordinary staged binary larger than the child-process default bu
 
 test("CI fetches commit history before scanning unpublished additions", () => {
   const workflow = readFileSync(new URL("../.github/workflows/ci.yml", import.meta.url), "utf8");
-  assert.match(workflow, /uses:\s*actions\/checkout@v4\s+with:\s+fetch-depth:\s*0/);
+  assert.match(workflow, /uses:\s*actions\/checkout@v\d+\s+with:\s+fetch-depth:\s*0/);
   assert.match(workflow, /PUBLIC_SAFETY_BASE_REF:[^\n]+\n\s*run:\s*npm run check:public-safety/);
 });
