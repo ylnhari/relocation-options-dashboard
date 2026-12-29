@@ -90,7 +90,7 @@ transition assumptions.
 
 ## Quick start
 
-Requirements: Node.js 22.13 or newer and npm. Python 3 is optional for the
+Requirements: Node.js 22.19 or newer and npm. Python 3 is optional for the
 portable launcher, but required by the portable port-resolution tests in
 `npm test`.
 
