@@ -13,7 +13,7 @@
     "url": "https://github.com/ylnhari/relocation-options-dashboard/issues"
   },
   "engines": {
-    "node": ">=22.13.0"
+    "node": ">=22.19.0"
   },
   "scripts": {
     "dev": "vinext dev",
@@ -22,19 +22,20 @@
     "typecheck": "tsc --noEmit",
     "generate:schema-validator": "node scripts/generate-schema-validator.mjs",
     "check:schema-validator": "node scripts/check-schema-validator.mjs",
+    "check:public-safety": "node scripts/check-public-safety.mjs",
     "validate:data": "node scripts/validate-data.mjs",
     "validate:examples": "npm run check:schema-validator && node scripts/validate-data.mjs examples/wayfinder.example.json && node scripts/validate-data.mjs examples/wayfinder.template.json",
     "test:e2e": "playwright test",
-    "test": "npm run typecheck && npm run build && node --test tests/document.test.mjs tests/import-validator.test.mjs tests/runtime-seed.test.mjs tests/validate-data.test.mjs tests/rendered-html.test.mjs tests/calculations.test.mjs tests/currency-input.test.mjs tests/share-report.test.mjs && python -m unittest tests/test_portlib.py tests/test_dev.py",
+    "test": "npm run typecheck && npm run build && node --test tests/document.test.mjs tests/import-validator.test.mjs tests/runtime-seed.test.mjs tests/validate-data.test.mjs tests/rendered-html.test.mjs tests/calculations.test.mjs tests/currency-input.test.mjs tests/money-display.test.mjs tests/share-report.test.mjs tests/public-safety.test.mjs && python -m unittest tests/test_portlib.py tests/test_dev.py",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
-    "check": "npm run validate:examples && npm test && npm run lint"
+    "check": "npm run check:public-safety && npm run validate:examples && npm test && npm run lint"
   },
   "dependencies": {
-    "react": "19.2.8",
-    "react-dom": "19.2.8"
+    "react": "19.2.9",
+    "react-dom": "19.2.9"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "1.52.1",
+    "@cloudflare/vite-plugin": "1.72.4",
     "@eslint/js": "9.39.4",
     "@next/eslint-plugin-next": "16.2.6",
     "@playwright/test": "1.57.0",
@@ -50,13 +51,13 @@
     "eslint-plugin-react": "7.37.5",
     "eslint-plugin-react-hooks": "7.1.1",
     "globals": "16.4.0",
-    "react-server-dom-webpack": "19.2.8",
+    "react-server-dom-webpack": "19.2.9",
     "tailwindcss": "4.2.1",
     "typescript": "5.9.3",
     "typescript-eslint": "8.59.3",
     "vinext": "1.0.0-beta.6",
-    "vite": "8.2.1",
-    "wrangler": "4.123.0"
+    "vite": "8.2.6",
+    "wrangler": "4.176.1"
   },
   "type": "module"
 }
